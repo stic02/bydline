@@ -1,0 +1,18 @@
+# Необязательный Blueprint-файл Render.
+# PostgreSQL можно создать отдельно в панели Render и передать
+# параметры подключения в Environment Variables веб-сервиса.
+services:
+  - type: web
+    name: bydline
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false

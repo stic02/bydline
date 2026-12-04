@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>БыдLine — Тату-салон</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="header">
+    <a class="logo" href="#home">Быд<span>Line</span></a>
+    <nav>
+        <a href="#services">Услуги</a>
+        <a href="#artists">Мастера</a>
+        <a href="#styles">Стили</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#booking" class="nav-button">Записаться</a>
+    </nav>
+    <div class="header-links">
+        <a href="/login">Войти</a>
+        <a href="/register">Регистрация</a>
+    </div>
+</header>
+
+<main>
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <p class="eyebrow">ТАТУ-СТУДИЯ · ТВОРЧЕСКОЕ ПРОСТРАНСТВО</p>
+            <h1>Твоя идея.<br><span>Наша кожа.</span></h1>
+            <p class="hero-text">Авторские татуировки, опытные мастера и запись онлайн. Выбирай стиль и услугу — остальное сделаем вместе.</p>
+            <div class="hero-actions">
+                <a href="#booking" class="button button-light">Записаться</a>
+                <a href="#services" class="button button-outline">Смотреть услуги</a>
+            </div>
+        </div>
+        <div class="hero-card">
+            <div class="hero-card-number">01</div>
+            <div>
+                <strong>БыдLine</strong>
+                <p>Создаём татуировки,<br>которые остаются с тобой.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div><strong id="stat-artists">—</strong><span>мастеров</span></div>
+        <div><strong id="stat-services">—</strong><span>услуг</span></div>
+        <div><strong id="stat-styles">—</strong><span>стилей</span></div>
+        <div><strong id="stat-reviews">—</strong><span>отзывов</span></div>
+    </section>
+
+    <section id="services" class="section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow dark">01 / УСЛУГИ</p>
+                <h2>Выбери свою <em>татуировку</em></h2>
+            </div>
+            <p>Выбирай услугу, мастера и удобное время — всё для записи уже здесь.</p>
+        </div>
+        <div id="services-grid" class="cards-grid">
+            <div class="loading">Загрузка услуг...</div>
+        </div>
+    </section>
+
+    <section id="artists" class="section section-dark">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">02 / МАСТЕРА</p>
+                <h2>Люди за <em>иглой</em></h2>
+            </div>
+            <p>Опытные мастера с индивидуальным стилем и подходом к каждой работе.</p>
+        </div>
+        <div id="artists-grid" class="cards-grid artists-grid">
+            <div class="loading">Загрузка мастеров...</div>
+        </div>
+    </section>
+
+    <section id="styles" class="section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow dark">03 / СТИЛИ</p>
+                <h2>Найди свой <em>стиль</em></h2>
+            </div>
+        </div>
+        <div id="styles-grid" class="styles-grid">
+            <div class="loading">Загрузка стилей...</div>
+        </div>
+    </section>
+
+    <section id="reviews" class="section reviews-section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow dark">04 / ОТЗЫВЫ</p>
+                <h2>Что говорят <em>клиенты</em></h2>
+            </div>
+        </div>
+        <div id="reviews-grid" class="reviews-grid">
+            <div class="loading">Загрузка отзывов...</div>
+        </div>
+    </section>
+
+    <section id="booking" class="booking-section">
+        <div class="booking-intro">
+            <p class="eyebrow">05 / ОНЛАЙН-ЗАПИСЬ</p>
+            <h2>Готов воплотить <em>идею?</em></h2>
+            <p>Заполни форму — мы сохраним данные клиента и оформим запись на выбранную услугу.</p>
+        </div>
+
+        <form id="booking-form" class="booking-form">
+            <div class="form-row">
+                <label>Имя
+                    <input id="firstName" type="text" minlength="2" required placeholder="Алексей">
+                </label>
+                <label>Фамилия
+                    <input id="lastName" type="text" minlength="2" required placeholder="Иванов">
+                </label>
+            </div>
+            <div class="form-row">
+                <label>Email
+                    <input id="email" type="email" required placeholder="alex@example.ru">
+                </label>
+                <label>Телефон
+                    <input id="phone" type="tel" required placeholder="+7 900 123-45-67">
+                </label>
+            </div>
+            <div class="form-row">
+                <label>Услуга
+                    <select id="service" required>
+                        <option value="">Выберите услугу</option>
+                    </select>
+                </label>
+                <label>Мастер
+                    <select id="artist" required>
+                        <option value="">Выберите мастера</option>
+                    </select>
+                </label>
+            </div>
+            <div class="form-row">
+                <label>Дата
+                    <input id="date" type="date" required>
+                </label>
+                <label>Время
+                    <input id="time" type="time" required>
+                </label>
+            </div>
+            <label>Комментарий
+                <textarea id="notes" rows="4" placeholder="Расскажи о задумке, размере и месте татуировки..."></textarea>
+            </label>
+            <button class="button button-dark submit-button" type="submit">Забронировать сеанс</button>
+            <div id="booking-message" class="form-message"></div>
+        </form>
+    </section>
+</main>
+
+<footer class="footer">
+    <div>
+        <a class="logo" href="#home">Быд<span>Line</span></a>
+        <p>Тату-салон · авторские работы · запись онлайн</p>
+    </div>
+    <div class="footer-links">
+        <a href="/swagger-ui.html">Документация API</a>
+        <a href="/login">Войти</a>
+        <a href="/register">Регистрация</a>
+    </div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
